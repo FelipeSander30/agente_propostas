@@ -1,0 +1,16 @@
+# Configurações locais e chaves de API
+.env
+
+# Pastas geradas pelo Python
+__pycache__/
+*.pyc
+
+# Banco de dados vetorial local (Chroma)
+data/vectorstore/
+
+# Arquivos de log e temporários
+data/temp/
+*.log
+
+# Pasta de outputs (caso não queira subir os PDFs/propostas gerados)
+outputs/

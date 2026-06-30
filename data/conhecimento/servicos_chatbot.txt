@@ -1,0 +1,14 @@
+Serviço: Chatbot com IA
+
+Descrição:
+Desenvolvemos chatbots inteligentes usando LLMs para atendimento ao cliente automatizado.
+
+Capacidades:
+- Entendimento de linguagem natural avançado.
+- Integração com canais como WhatsApp, Telegram e sistemas Web.
+- Personalização de comportamento com dados e manuais da empresa.
+- Análise de sentimentos em tempo real durante o atendimento.
+
+Cases de sucesso:
+- Empresa X: Redução de 40% no tempo de resposta após a implementação do agente.
+- Empresa Y: Aumento de 25% nos índices de satisfação do cliente (CSAT).

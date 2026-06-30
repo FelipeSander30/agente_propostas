@@ -1,0 +1,19 @@
+# Core LLM e Ambiente
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# RAG e Embeddings
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+langchain>=0.1.0
+langchain-community>=0.1.0
+
+# Web Framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# Utilitários e Geração de Documentos
+pydantic>=2.0.0
+python-multipart>=0.0.6
+markdown>=3.4.0
+pdfkit>=1.0.0
