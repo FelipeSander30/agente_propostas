@@ -1,6 +1,12 @@
 # Configurações locais e chaves de API
 .env
 
+# Ambientes virtuais (NUNCA subir pro Git)
+venv/
+.venv/
+env/
+ENV/
+
 # Pastas geradas pelo Python
 __pycache__/
 *.pyc
@@ -14,3 +20,6 @@ data/temp/
 
 # Pasta de outputs (caso não queira subir os PDFs/propostas gerados)
 outputs/
+
+# IDE e VS Code
+.vscode/

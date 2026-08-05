@@ -1,11 +1,13 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from src.agent import ProposalAgent  # Importamos a classe em vez da instância global
 from src.rag import knowledge_base
+from src.guardrails import input_guardrail, output_guardrail  # Importação dos Guardrails
 from contextlib import asynccontextmanager
 import uvicorn
 
-# 1. Gerenciador de ciclo de vida (Lifespan) substituindo o on_event antigo
+# 1. Gerenciador de ciclo de vida (Lifespan)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Executa no startup da aplicação
@@ -14,6 +16,21 @@ async def lifespan(app: FastAPI):
     # Código aqui executaria no shutdown (se necessário)
 
 app = FastAPI(title="Agente de Propostas de IA", lifespan=lifespan)
+
+# Origens permitidas para requisições do Frontend
+origins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+]
+
+# Configuração de CORS atualizada
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Dicionário em memória para isolar o histórico de cada cliente/sessão
 sessions = {}
@@ -34,13 +51,29 @@ class MessageResponse(BaseModel):
 
 @app.post("/chat", response_model=MessageResponse)
 async def chat(request: MessageRequest):
+    # 🛡️ 1. GUARDRAIL DE INPUT
+    # Valida a mensagem antes de buscar sessão ou processar no agente
+    input_error = input_guardrail(request.message)
+    if input_error:
+        # Retorna a mensagem suave diretamente como resposta do assistente
+        return MessageResponse(
+            response=input_error,
+            session_id=request.session_id
+        )
+
     try:
         # Recupera o agente exclusivo daquela sessão/usuário
         session_agent = get_agent_for_session(request.session_id)
         
-        response = await session_agent.process_message(request.message)
+        # Processa a mensagem com o agente
+        raw_response = await session_agent.process_message(request.message)
+
+        # 🛡️ 2. GUARDRAIL DE OUTPUT
+        # Sanitiza e valida a resposta antes de enviar ao cliente
+        safe_response = output_guardrail(raw_response)
+
         return MessageResponse(
-            response=response,
+            response=safe_response,
             session_id=request.session_id
         )
     except Exception as e:

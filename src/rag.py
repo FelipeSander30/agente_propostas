@@ -1,10 +1,24 @@
+# 🛡️ Proteção defensiva para o SQLite3
+# Se estiver no Linux/Codespaces ele usa pysqlite3. No Antigravity/Windows ele ignora sem dar erro.
+try:
+    import sys
+    import pysqlite3
+    sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')
+except ImportError:
+    pass
+
 import os
 from typing import List, Dict
 from langchain_community.document_loaders import TextLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import Chroma
-# Ajustado para usar a importação padrão da comunidade compatível com sentence-transformers
-from langchain_community.embeddings import HuggingFaceEmbeddings
+
+# Atualizado para o pacote oficial recente do LangChain
+try:
+    from langchain_huggingface import HuggingFaceEmbeddings
+except ImportError:
+    from langchain_community.embeddings import HuggingFaceEmbeddings
+
 from config.settings import settings
 
 class KnowledgeBase:
@@ -70,7 +84,6 @@ class KnowledgeBase:
             embedding=self.embeddings,
             persist_directory=self.vectorstore_path
         )
-        # self.vectorstore.persist() <- Removido pois a persistência agora é automática
         return self.vectorstore
     
     def search(self, query: str, k: int = 3) -> List[Dict]:
@@ -94,7 +107,6 @@ class KnowledgeBase:
         from langchain.schema import Document
         doc = Document(page_content=content, metadata=metadata or {})
         self.vectorstore.add_documents([doc])
-        # self.vectorstore.persist() <- Removido aqui também
 
 # Instância global
 knowledge_base = KnowledgeBase()

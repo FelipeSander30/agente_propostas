@@ -1,9 +1,11 @@
 import asyncio
+import sys
+import os
 from src.agent import agent
 from src.rag import knowledge_base
-import sys
+from src.guardrails import input_guardrail, output_guardrail
 
-# CORREÇÃO: Garante que o terminal trate a saída como UTF-8 (evita quebra de emojis e acentos no Codespaces)
+# CORREÇÃO: Garante que o terminal trate a saída como UTF-8
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
 
@@ -41,9 +43,19 @@ async def main():
             print("  - 'help'  : Mostra esta ajuda")
             continue
         
+        # 🛡️ 1. GUARDRAIL DE INPUT
+        input_error = input_guardrail(user_input)
+        if input_error:
+            print(f"\n🤖 Agente:\n{input_error}")
+            continue
+
         print("\n🤔 Processando...")
-        response = await agent.process_message(user_input)
-        print(f"\n🤖 Agente:\n{response}") # Adicionada quebra de linha para formatar melhor o Markdown da proposta
+        raw_response = await agent.process_message(user_input)
+        
+        # 🛡️ 2. GUARDRAIL DE OUTPUT
+        safe_response = output_guardrail(raw_response)
+        
+        print(f"\n🤖 Agente:\n{safe_response}")
 
 if __name__ == "__main__":
     try:

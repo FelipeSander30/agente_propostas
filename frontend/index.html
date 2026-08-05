@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent | Propostas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons para SVG rápidos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js para formatar Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Efeitos de Fundo (Blur e Gradientes) -->
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+    
+    <!-- Container Principal do Chat (Glassmorphism) -->
+    <main class="chat-container">
+        <header class="chat-header">
+            <div class="agent-avatar">
+                <i data-lucide="bot"></i>
+            </div>
+            <div class="header-info">
+                <h1>Agente de Propostas</h1>
+                <span class="status"><span class="status-dot"></span> Online e pronto</span>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="message assistant">
+                <div class="message-content">Olá! Sou o seu Assistente Especializado em Propostas. Como posso te ajudar hoje?</div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <form id="chat-form">
+                <input type="text" id="message-input" placeholder="Digite sua mensagem aqui..." autocomplete="off" maxlength="2000">
+                <button type="submit" id="send-button">
+                    <i data-lucide="send"></i>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      // Inicializa os ícones
+      lucide.createIcons();
+    </script>
+</body>
+</html>
